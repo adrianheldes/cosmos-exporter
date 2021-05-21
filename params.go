@@ -7,14 +7,14 @@ import (
 	"sync"
 	"time"
 
-	distributiontypes "github.com/cosmos/cosmos-sdk/x/distribution/types"
-	minttypes "github.com/cosmos/cosmos-sdk/x/mint/types"
-	slashingtypes "github.com/cosmos/cosmos-sdk/x/slashing/types"
-	stakingtypes "github.com/cosmos/cosmos-sdk/x/staking/types"
 	"github.com/google/uuid"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"google.golang.org/grpc"
+
+	minttypes "github.com/cosmos/cosmos-sdk/x/mint/types"
+	slashingtypes "github.com/cosmos/cosmos-sdk/x/slashing/types"
+	stakingtypes "github.com/cosmos/cosmos-sdk/x/staking/types"
 )
 
 func ParamsHandler(w http.ResponseWriter, r *http.Request, grpcConn *grpc.ClientConn) {
@@ -26,120 +26,85 @@ func ParamsHandler(w http.ResponseWriter, r *http.Request, grpcConn *grpc.Client
 
 	paramsMaxValidatorsGauge := prometheus.NewGauge(
 		prometheus.GaugeOpts{
-			Name:        "cosmos_params_max_validators",
-			Help:        "Active set length",
-			ConstLabels: ConstLabels,
+			Name: "cosmos_params_max_validators",
+			Help: "Active set length",
 		},
 	)
 
 	paramsUnbondingTimeGauge := prometheus.NewGauge(
 		prometheus.GaugeOpts{
-			Name:        "cosmos_params_unbonding_time",
-			Help:        "Unbonding time, in seconds",
-			ConstLabels: ConstLabels,
+			Name: "cosmos_params_unbonding_time",
+			Help: "Unbonding time, in seconds",
 		},
 	)
 
 	paramsBlocksPerYearGauge := prometheus.NewGauge(
 		prometheus.GaugeOpts{
-			Name:        "cosmos_params_blocks_per_year",
-			Help:        "Block per year",
-			ConstLabels: ConstLabels,
+			Name: "cosmos_params_blocks_per_year",
+			Help: "Block per year",
 		},
 	)
 
 	paramsGoalBondedGauge := prometheus.NewGauge(
 		prometheus.GaugeOpts{
-			Name:        "cosmos_params_goal_bonded",
-			Help:        "Goal bonded",
-			ConstLabels: ConstLabels,
+			Name: "cosmos_params_goal_bonded",
+			Help: "Goal bonded",
 		},
 	)
 
 	paramsInflationMinGauge := prometheus.NewGauge(
 		prometheus.GaugeOpts{
-			Name:        "cosmos_params_inflation_min",
-			Help:        "Min inflation",
-			ConstLabels: ConstLabels,
+			Name: "cosmos_params_inflation_min",
+			Help: "Min inflation",
 		},
 	)
 
 	paramsInflationMaxGauge := prometheus.NewGauge(
 		prometheus.GaugeOpts{
-			Name:        "cosmos_params_inflation_max",
-			Help:        "Max inflation",
-			ConstLabels: ConstLabels,
+			Name: "cosmos_params_inflation_max",
+			Help: "Max inflation",
 		},
 	)
 
 	paramsInflationRateChangeGauge := prometheus.NewGauge(
 		prometheus.GaugeOpts{
-			Name:        "cosmos_params_inflation_rate_change",
-			Help:        "Inflation rate change",
-			ConstLabels: ConstLabels,
+			Name: "cosmos_params_inflation_rate_change",
+			Help: "Inflation rate change",
 		},
 	)
 
 	paramsDowntailJailDurationGauge := prometheus.NewGauge(
 		prometheus.GaugeOpts{
-			Name:        "cosmos_params_downtail_jail_duration",
-			Help:        "Downtime jail duration, in seconds",
-			ConstLabels: ConstLabels,
+			Name: "cosmos_params_downtail_jail_duration",
+			Help: "Downtime jail duration, in seconds",
 		},
 	)
 
 	paramsMinSignedPerWindowGauge := prometheus.NewGauge(
 		prometheus.GaugeOpts{
-			Name:        "cosmos_params_min_signed_per_window",
-			Help:        "Minimal amount of blocks to sign per window to avoid slashing",
-			ConstLabels: ConstLabels,
+			Name: "cosmos_params_min_signed_per_window",
+			Help: "Minimal amount of blocks to sign per window to avoid slashing",
 		},
 	)
 
 	paramsSignedBlocksWindowGauge := prometheus.NewGauge(
 		prometheus.GaugeOpts{
-			Name:        "cosmos_params_signed_blocks_window",
-			Help:        "Signed blocks window",
-			ConstLabels: ConstLabels,
+			Name: "cosmos_params_signed_blocks_window",
+			Help: "Signed blocks window",
 		},
 	)
 
 	paramsSlashFractionDoubleSign := prometheus.NewGauge(
 		prometheus.GaugeOpts{
-			Name:        "cosmos_params_slash_fraction_double_sign",
-			Help:        "% of tokens to be slashed if double signing",
-			ConstLabels: ConstLabels,
+			Name: "cosmos_params_slash_fraction_double_sign",
+			Help: "% of tokens to be slashed if double signing",
 		},
 	)
 
 	paramsSlashFractionDowntime := prometheus.NewGauge(
 		prometheus.GaugeOpts{
-			Name:        "cosmos_params_slash_fraction_downtime",
-			Help:        "% of tokens to be slashed if downtime",
-			ConstLabels: ConstLabels,
-		},
-	)
-
-	paramsBaseProposerRewardGauge := prometheus.NewGauge(
-		prometheus.GaugeOpts{
-			Name:        "cosmos_params_base_proposer_reward",
-			Help:        "Base proposer reward",
-			ConstLabels: ConstLabels,
-		},
-	)
-
-	paramsBonusProposerRewardGauge := prometheus.NewGauge(
-		prometheus.GaugeOpts{
-			Name:        "cosmos_params_bonus_proposer_reward",
-			Help:        "Bonus proposer reward",
-			ConstLabels: ConstLabels,
-		},
-	)
-	paramsCommunityTaxGauge := prometheus.NewGauge(
-		prometheus.GaugeOpts{
-			Name:        "cosmos_params_community_tax",
-			Help:        "Community tax",
-			ConstLabels: ConstLabels,
+			Name: "cosmos_params_slash_fraction_downtime",
+			Help: "% of tokens to be slashed if downtime",
 		},
 	)
 
@@ -155,9 +120,6 @@ func ParamsHandler(w http.ResponseWriter, r *http.Request, grpcConn *grpc.Client
 	registry.MustRegister(paramsSignedBlocksWindowGauge)
 	registry.MustRegister(paramsSlashFractionDoubleSign)
 	registry.MustRegister(paramsSlashFractionDowntime)
-	registry.MustRegister(paramsBaseProposerRewardGauge)
-	registry.MustRegister(paramsBonusProposerRewardGauge)
-	registry.MustRegister(paramsCommunityTaxGauge)
 
 	var wg sync.WaitGroup
 
@@ -184,6 +146,7 @@ func ParamsHandler(w http.ResponseWriter, r *http.Request, grpcConn *grpc.Client
 
 		paramsMaxValidatorsGauge.Set(float64(paramsResponse.Params.MaxValidators))
 		paramsUnbondingTimeGauge.Set(paramsResponse.Params.UnbondingTime.Seconds())
+
 	}()
 	wg.Add(1)
 
@@ -291,54 +254,6 @@ func ParamsHandler(w http.ResponseWriter, r *http.Request, grpcConn *grpc.Client
 				Msg("Could not parse slash fraction downtime")
 		} else {
 			paramsSlashFractionDowntime.Set(value)
-		}
-	}()
-	wg.Add(1)
-
-	go func() {
-		defer wg.Done()
-		sublogger.Debug().Msg("Started querying global distribution params")
-		queryStart := time.Now()
-
-		distributionClient := distributiontypes.NewQueryClient(grpcConn)
-		paramsResponse, err := distributionClient.Params(
-			context.Background(),
-			&distributiontypes.QueryParamsRequest{},
-		)
-		if err != nil {
-			sublogger.Error().
-				Err(err).
-				Msg("Could not get global distribution params")
-			return
-		}
-
-		sublogger.Debug().
-			Float64("request-time", time.Since(queryStart).Seconds()).
-			Msg("Finished querying global distribution params")
-
-		// because cosmos's dec doesn't have .toFloat64() method or whatever and returns everything as int
-		if value, err := strconv.ParseFloat(paramsResponse.Params.BaseProposerReward.String(), 64); err != nil {
-			sublogger.Error().
-				Err(err).
-				Msg("Could not parse base proposer reward")
-		} else {
-			paramsBaseProposerRewardGauge.Set(value)
-		}
-
-		if value, err := strconv.ParseFloat(paramsResponse.Params.BonusProposerReward.String(), 64); err != nil {
-			sublogger.Error().
-				Err(err).
-				Msg("Could not parse bonus proposer reward")
-		} else {
-			paramsBonusProposerRewardGauge.Set(value)
-		}
-
-		if value, err := strconv.ParseFloat(paramsResponse.Params.CommunityTax.String(), 64); err != nil {
-			sublogger.Error().
-				Err(err).
-				Msg("Could not parse community rate")
-		} else {
-			paramsCommunityTaxGauge.Set(value)
 		}
 	}()
 	wg.Add(1)
